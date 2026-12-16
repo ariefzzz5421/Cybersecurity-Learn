@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Clock3, History, Lightbulb, ListOrdered, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowRight, Binary, Clock3, History, Lightbulb, ListOrdered, Workflow } from "lucide-react";
 import { bySlug, chapters } from "@/data/chapters";
 import Stage from "@/components/Stage";
+import ChapterMiniChallenge from "@/components/ChapterMiniChallenge";
 
 export function generateStaticParams() {
   return chapters.map((c) => ({ slug: c.slug }));
@@ -48,6 +49,22 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
         <span className="rounded-full border border-[#D6D3CD] px-3 py-1.5" style={{ background: chapter.accent }}>5 langkah + playground</span>
       </div>
 
+      {chapter.slug === "2-encoding-hex-base64" && (
+        <Link
+          href="/tools/ascii"
+          className="mt-5 flex items-center gap-3 rounded-2xl border border-[#18181B] bg-[#7DD3FC] px-4 py-3.5 shadow-[3px_3px_0_#18181B] transition hover:-translate-y-0.5"
+        >
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-[#18181B] bg-white">
+            <Binary size={19} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-[family-name:var(--font-grotesk)] text-[15px] font-bold tracking-tight">Coba langsung: ASCII Generator</span>
+            <span className="block text-[12.5px] leading-snug text-zinc-800">Ketik teks → desimal, biner 8-bit, hex &amp; Base64 realtime, plus peta 128 slot ASCII.</span>
+          </span>
+          <ArrowRight size={18} className="shrink-0" />
+        </Link>
+      )}
+
       <div className="mt-6"><Stage chapter={chapter} /></div>
 
       <div className="mt-6 space-y-4">
@@ -89,6 +106,10 @@ export default async function ChapterPage({ params }: { params: Promise<{ slug: 
             ))}
           </div>
         </Section>
+      </div>
+
+      <div className="mt-6">
+        <ChapterMiniChallenge num={chapter.num} slug={chapter.slug} />
       </div>
 
       <nav className="mt-8 flex items-stretch gap-3" aria-label="Navigasi bab">

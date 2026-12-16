@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="border-t border-[#D6D3CD] bg-[#FAF9F5]">
           <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-5 font-mono text-[11px] text-zinc-600">
             <span className="font-bold text-[#18181B]">Cybersecurity Learn</span>
-            <span>· 6 bab · simulator lokal di browser · tanpa akun</span>
+            <span>· 6 bab · 5 studi kasus · kamus interaktif · ASCII generator · simulator lokal di browser · tanpa akun</span>
           </div>
         </footer>
       </body>
